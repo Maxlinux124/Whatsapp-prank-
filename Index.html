@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Important Demo 😎</title>
+
+<!-- WhatsApp preview -->
+<meta property="og:title" content="Important Demo 😎">
+<meta property="og:description" content="Ek chhota sa demo hai… click karo 😜">
+<meta property="og:type" content="website">
+
+<style>
+*{
+    box-sizing:border-box;
+}
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    font-family:system-ui, sans-serif;
+    color:#fff;
+}
+
+.card{
+    width:90%;
+    max-width:360px;
+    padding:28px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(10px);
+    box-shadow:0 20px 40px rgba(0,0,0,.45);
+    text-align:center;
+}
+
+h2{
+    margin:0 0 10px;
+}
+
+p{
+    opacity:.85;
+    font-size:15px;
+}
+
+button{
+    margin-top:20px;
+    padding:14px 32px;
+    font-size:16px;
+    background:transparent;
+    border:2px solid #00ffcc;
+    color:#00ffcc;
+    border-radius:30px;
+    cursor:pointer;
+    transition:.3s ease;
+}
+
+button:hover{
+    background:#00ffcc;
+    color:#000;
+    transform:scale(1.05);
+}
+
+button:active{
+    transform:scale(.9);
+}
+
+.prank{
+    margin-top:26px;
+    font-size:70px;
+    opacity:0;
+    transform:scale(0);
+    transition:.4s ease;
+}
+
+.prank.show{
+    opacity:1;
+    transform:scale(1);
+}
+
+.msg{
+    margin-top:10px;
+    font-size:18px;
+    color:#ffd369;
+    opacity:0;
+    transition:.4s ease;
+}
+
+.msg.show{
+    opacity:1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>🤫 Special Demo</h2>
+    <p>Sirf brave log click karte hain 😎</p>
+
+    <button onclick="runPrank()">Open Demo</button>
+
+    <div id="emoji" class="prank">🖕😆</div>
+    <div id="msg" class="msg">Relax bro 😂 sirf coding prank hai!</div>
+</div>
+
+<script>
+function runPrank(){
+    const e = document.getElementById("emoji");
+    const m = document.getElementById("msg");
+
+    e.classList.add("show");
+    m.classList.add("show");
+
+    // Mobile vibration (if supported)
+    if(navigator.vibrate){
+        navigator.vibrate([120,60,120]);
+    }
+
+    // Auto hide after 2.5 sec
+    setTimeout(()=>{
+        e.classList.remove("show");
+        m.classList.remove("show");
+    },2500);
+}
+</script>
+
+</body>
+</html>
